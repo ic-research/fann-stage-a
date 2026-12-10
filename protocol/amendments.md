@@ -106,3 +106,10 @@ Choices that the protocol did not fix, made before the selection ran:
 
 Why it changed: 07-metrics.md says to compute the quantiles once and then freeze them, and 06-data.md says that no code reads the test stream until the configuration is frozen. This amendment records that configuration. The test stream has not been read.
 Files: protocol/amendments.md; protocol/README.md
+
+Date: 10 Dec 2026
+Protocol version after this amendment: v0.4.7
+What changed: The decision date in 08-gates.md (Kill rule) changes from 12 Dec 2026 to 20 Dec 2026. No other rule changes: the pass rules, the 20% and 1% bars, alpha, the baselines, and the kill rule itself stay as written. First results are now planned for 15 Dec 2026. That date is a plan, not a protocol rule, and is recorded here only so the two dates read together.
+Why it changed: The implementation is delayed.
+What was known when this was written: W3 calibration was complete, and the v0.4.6 amendment gives its result: the system routes nothing, so W3 cannot meet the 20% cost saving of Gate 1 with that configuration. W2 had not started. No code had read the W3 test stream or the W2 test stream.
+Files: protocol/amendments.md; protocol/README.md
