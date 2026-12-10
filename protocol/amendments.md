@@ -79,3 +79,30 @@ Why it changed: The fixed sequence could not pass on W3, whatever the models do.
 What it costs: Each candidate is tested at a stricter significance. A candidate now needs at least 724 routed queries to be eligible with zero errors, so a pair that routes about 20% of the risk-control split or less is not expected to be eligible. The amendment does not make any candidate eligible. "Route nothing" remains a possible result.
 What was known when this was written: The problem was found by arithmetic on the sample size, and confirmed on synthetic streams only. No W3 familiarity distance, replay, threshold, or false-familiar count had been computed. The test stream had not been read. The risk-control split had been read by the fine-tuning checks only, and the v0.4.3 amendment gives their results, including a disagreement of 5.79% between the light path and the reference over the whole split.
 Files: protocol/amendments.md; protocol/README.md
+
+Date: 10 Dec 2026
+Protocol version after this amendment: v0.4.6
+What changed: Recorded the result of W3 calibration and the frozen W3 configuration. No rule changes. All values come from calibration data only.
+Frozen configuration. The file is `recipes/familiarity/w3_frozen.json` in the `quotient` repository. Its sha256 is `83fff291692f65c55280200ca61c970f1a6656f392b2059464371573228de04e`. The code that reads the W3 test stream refuses to run unless this file exists with this hash and both model weight hashes match the v0.4.3 amendment. The calibration outputs are on the `fann-stage-a` Modal Volume under `w3/cache` and `w3/frozen`. The file records their hashes.
+Costs. Every cost is a simulated cost, from the median of each part at batch size 1 over 500 fit-split queries on one NVIDIA A10G, with torch 2.6.0 and transformers 4.48.3. The reference model takes 6.49 ms. The light path takes 3.26 ms. The B2 embedding takes 7.78 ms.
+From the fit split. The B3 temperature is 1.023. One B3b gate was trained for each depth. The system's 12 quantile pairs were computed in each of the 6 cells.
+Selection on the risk-control split of 2,503 queries:
+
+- System: 0 of 72 candidates meet the bound. Every cell selects "route nothing". The candidate with the lowest observed false-familiar rate that routes at least 400 queries is `k = 9`, `N = 1,000`, pair 4: 1 false-familiar query in 405 routed, with an upper bound of 2.35% at significance `0.05 / 72`.
+- B2: 0 of 16 candidates meet the bound. Both store sizes select "never reuse".
+- B3: 4 routing candidates meet the bound, and each costs more than B0. The best of them, the 0.50 quantile, routes 1,218 queries with no false-familiar query, at a simulated saving of -1.7%. "Never light" has a saving of zero and is selected.
+- B3b: 0 of 27 candidates meet the bound. Every depth selects "never light".
+- Best baseline: B0.
+
+Slice cutoffs. The familiarity cutoff is 0.95. The hardness cutoff is a reference-model negative log-likelihood of 0.1140.
+Consequence. A system that routes nothing saves nothing against B0. W3 therefore cannot meet the 20% cost saving of Gate 1 with this configuration. Gate 1 needs both workloads. This amendment does not change a gate, `α`, or a candidate list.
+Choices that the protocol did not fix, made before the selection ran:
+
+- To compute the distance quantiles, the fit-split replay puts every query into the store, because no threshold exists yet to route with.
+- B3b training uses the PyTorch default weight decay of AdamW, 0.01.
+- The part timings do not include tokenization. The lookup for "all records" was timed on a store of 2,503 records.
+- B1 is not charged for its hash lookup.
+- The part timings were measured before the selection, because the selection needs the simulated cost.
+
+Why it changed: 07-metrics.md says to compute the quantiles once and then freeze them, and 06-data.md says that no code reads the test stream until the configuration is frozen. This amendment records that configuration. The test stream has not been read.
+Files: protocol/amendments.md; protocol/README.md
