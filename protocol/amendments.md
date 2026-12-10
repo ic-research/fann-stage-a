@@ -113,3 +113,27 @@ What changed: The decision date in 08-gates.md (Kill rule) changes from 12 Dec 2
 Why it changed: The implementation is delayed.
 What was known when this was written: W3 calibration was complete, and the v0.4.6 amendment gives its result: the system routes nothing, so W3 cannot meet the 20% cost saving of Gate 1 with that configuration. W2 had not started. No code had read the W3 test stream or the W2 test stream.
 Files: protocol/amendments.md; protocol/README.md
+
+Date: 10 Dec 2026
+Protocol version after this amendment: v0.4.8
+What changed: Recorded the result of the W3 test run. No rule changes.
+The run. The frozen configuration of the v0.4.6 amendment was applied to the 3,080 official BANKING77 test queries, with seeds 0, 1, and 2, at the repetition rates 10%, 30%, and natural: 9 streams. The natural near-repeat rate was 45.9%, 45.3%, and 45.3% for the three seeds. The test file has sha256 `d12d6e3bc4c3103966ae786dc435913c0c563dfa328f5a3646d0e62cfeeb474d`. The code, the configuration, and the raw table of every run are in the `quotient` repository at commit `6b971e3`, in `recipes/familiarity/w3_results`. The table `runs.csv` has sha256 `64a685112627a96281824286cbee3428126ab000f5ed92e966fdda231c2d6bb2`.
+Quality against the gold label. The reference model scored 0.9088. The light path scored 0.9045.
+Results, the same on all 9 streams unless a range is given:
+
+- System: every cell routed nothing. The cost saving against B0 is 0%. Agreement with B0 is 100%, because every query ran the reference model. There is no false-familiar rate, because no query was routed. A system that ran its gate and then routed nothing would cost 1.1% to 4.8% more than B0.
+- B2, B3, B3b: each routed nothing, as selected at calibration. The saving is 0%.
+- B1: no query was an exact copy of an earlier query. The saving is 0%.
+- B4: the saving is 49.7%. Its disagreement with B0 is 5.5% at the natural rate, 6.4% to 6.5% at 30%, and 7.7% to 7.8% at 10%. This is above `α`, so B4 is outside the quality tolerance and is not the best baseline.
+
+Pass rules on W3:
+
+- Gate 0: not met. The system does not cost less than B1.
+- Gate 1: not met. The saving against the best baseline, B0, is 0%, with a bootstrap interval of 0% to 0%. The bar is 20%.
+- Gate 2: not met. On the familiar-hard slice, the system matches B3 and B3b in quality and in cost, and beats neither. As 08-gates.md requires, the report calls the contribution "another cascade".
+
+Slices. In 9 cases a slice had fewer than 30 test queries and is marked `small` in the table. All are familiar slices at the 10% or 30% rate.
+Cost. Every cost is a simulated cost from the part timings of the v0.4.6 amendment. The E5 serving measurement has not been run for W3. A system that routes nothing runs the reference model on every query, so it has no saving to measure.
+What this means. As the Kill rule requires, this failure is published. Gate 1 needs W2 and W3, so stage A cannot meet Gate 1. The result is for this configuration: these two models, these signatures, these 12 threshold pairs, `α = 1%`, and a calibration split of 2,503 queries. It does not show that a familiarity signal cannot work.
+Why it changed: 08-gates.md requires a report of every run, and of a failure. The test stream was read once, on 10 Dec 2026, after the v0.4.6 configuration was public and after the analysis code was written and tested on made-up data. No threshold, cutoff, or rule changed after the read.
+Files: protocol/amendments.md; protocol/README.md

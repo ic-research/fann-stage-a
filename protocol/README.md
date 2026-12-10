@@ -1,12 +1,12 @@
 # Stage A protocol
 
-Version: 0.4.7.
+Version: 0.4.8.
 
 Status: frozen.
 
 Freeze date: 5 Nov 2026. The freeze timestamp is the date and time of the commit that added this text.
 
-Amendments after the freeze: seven, X1 (11 Nov 2026), the W3 recipe, the W3 model hashes, and the W3 release (all 14 Nov 2026), the W3 selection rule (6 Dec 2026), the W3 frozen configuration (10 Dec 2026), and the decision date, now 20 Dec 2026 (10 Dec 2026). The changes before the freeze are in the change log in [amendments.md](amendments.md).
+Amendments after the freeze: eight, X1 (11 Nov 2026), the W3 recipe, the W3 model hashes, and the W3 release (all 14 Nov 2026), the W3 selection rule (6 Dec 2026), the W3 frozen configuration (10 Dec 2026), the decision date, now 20 Dec 2026 (10 Dec 2026), and the W3 test result (10 Dec 2026). The changes before the freeze are in the change log in [amendments.md](amendments.md).
 
 This folder is the stage A protocol. The protocol gives the rules for the first test. Read the files in the order below.
 
