@@ -137,3 +137,11 @@ Cost. Every cost is a simulated cost from the part timings of the v0.4.6 amendme
 What this means. As the Kill rule requires, this failure is published. Gate 1 needs W2 and W3, so stage A cannot meet Gate 1. The result is for this configuration: these two models, these signatures, these 12 threshold pairs, `α = 1%`, and a calibration split of 2,503 queries. It does not show that a familiarity signal cannot work.
 Why it changed: 08-gates.md requires a report of every run, and of a failure. The test stream was read once, on 10 Dec 2026, after the v0.4.6 configuration was public and after the analysis code was written and tested on made-up data. No threshold, cutoff, or rule changed after the read.
 Files: protocol/amendments.md; protocol/README.md
+
+Date: 13 Dec 2026
+Protocol version after this amendment: v0.4.9
+What changed: Recorded that the extra experiment X1 of the v0.4.1 amendment was not run. No rule changes.
+X1 was never built. No X1 model, hash, or result exists. The X1 rules require that X1 is fixed and recorded before any code reads the W3 test stream. The W3 test stream was read on 10 Dec 2026, so X1 cannot now be run under those rules. The v0.4.1 amendment says to report X1 in every case. This amendment is that report. The v0.4.8 amendment did not mention X1.
+No other result changes. X1 was an extra always-light comparison. It did not count toward Gate 1 or Gate 2.
+Why it changed: X1 was planned and was not built before the test stream was read.
+Files: protocol/amendments.md; protocol/README.md

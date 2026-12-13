@@ -2,7 +2,7 @@
 
 The pre-registered protocol for the first test of FANN (Familiarity-Aware Neural Networks), from [I/C Research](https://www.intelligencepercompute.com/).
 
-**Status: frozen on 5 Nov 2026. There are no results yet.** FANN is a hypothesis, not a finding.
+**Status: frozen on 5 Nov 2026. W3 has been run and did not pass; see the [amendments](protocol/amendments.md).** FANN is a hypothesis, not a finding.
 
 ## The test
 
