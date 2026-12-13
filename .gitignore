@@ -1,0 +1,6 @@
+__pycache__/
+*.pyc
+.venv/
+code/runs/
+code/uv.lock
+.pytest_cache/

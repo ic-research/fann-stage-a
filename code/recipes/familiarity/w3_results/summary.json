@@ -1,0 +1,133 @@
+{
+  "manifest": {
+    "smoke": false,
+    "n": 3080,
+    "frozen_sha256": "83fff291692f65c55280200ca61c970f1a6656f392b2059464371573228de04e",
+    "weights_sha256": {
+      "reference": "4b97d363ba36242a37474cc19ca9adfef355c989a51489000a0e42182e603501",
+      "light": "8d3966629d225d0564853ff45d21c5d7596fe9570989a3a7053250e8bd856e67"
+    },
+    "device": "NVIDIA A10",
+    "versions": {
+      "torch": "2.6.0",
+      "transformers": "4.48.3",
+      "numpy": "1.26.4"
+    },
+    "test_csv_sha256": "d12d6e3bc4c3103966ae786dc435913c0c563dfa328f5a3646d0e62cfeeb474d",
+    "cache_sha256": "f4f07ca56563854b69f1135e16ad9c6bc76de53f594df942eebcc09921b3127e"
+  },
+  "streams": [
+    {
+      "seed": 0,
+      "rate": "0.10",
+      "measured_rate": 0.09969167523124357,
+      "natural_rate": 0.45876623376623377,
+      "length": 1946,
+      "built": true
+    },
+    {
+      "seed": 0,
+      "rate": "0.30",
+      "measured_rate": 0.2994281045751634,
+      "natural_rate": 0.45876623376623377,
+      "length": 2448,
+      "built": true
+    },
+    {
+      "seed": 0,
+      "rate": "natural",
+      "measured_rate": 0.45876623376623377,
+      "natural_rate": 0.45876623376623377,
+      "length": 3080,
+      "built": true
+    },
+    {
+      "seed": 1,
+      "rate": "0.10",
+      "measured_rate": 0.09984639016897082,
+      "natural_rate": 0.4525974025974026,
+      "length": 1953,
+      "built": true
+    },
+    {
+      "seed": 1,
+      "rate": "0.30",
+      "measured_rate": 0.29983792544570503,
+      "natural_rate": 0.4525974025974026,
+      "length": 2468,
+      "built": true
+    },
+    {
+      "seed": 1,
+      "rate": "natural",
+      "measured_rate": 0.4525974025974026,
+      "natural_rate": 0.4525974025974026,
+      "length": 3080,
+      "built": true
+    },
+    {
+      "seed": 2,
+      "rate": "0.10",
+      "measured_rate": 0.0999487442337263,
+      "natural_rate": 0.45292207792207795,
+      "length": 1951,
+      "built": true
+    },
+    {
+      "seed": 2,
+      "rate": "0.30",
+      "measured_rate": 0.29991915925626517,
+      "natural_rate": 0.45292207792207795,
+      "length": 2474,
+      "built": true
+    },
+    {
+      "seed": 2,
+      "rate": "natural",
+      "measured_rate": 0.45292207792207795,
+      "natural_rate": 0.45292207792207795,
+      "length": 3080,
+      "built": true
+    }
+  ],
+  "verdicts": {
+    "cost_label": "simulated cost; Gate 1 is decided by the E5 serving measurement",
+    "best_baseline": "B0",
+    "cells": {
+      "k=3,N=1000": {
+        "gate0": false,
+        "gate1": false,
+        "gate2": false
+      },
+      "k=3,N=all": {
+        "gate0": false,
+        "gate1": false,
+        "gate2": false
+      },
+      "k=6,N=1000": {
+        "gate0": false,
+        "gate1": false,
+        "gate2": false
+      },
+      "k=6,N=all": {
+        "gate0": false,
+        "gate1": false,
+        "gate2": false
+      },
+      "k=9,N=1000": {
+        "gate0": false,
+        "gate1": false,
+        "gate2": false
+      },
+      "k=9,N=all": {
+        "gate0": false,
+        "gate1": false,
+        "gate2": false
+      }
+    },
+    "gate0": false,
+    "gate1": false,
+    "gate2": false
+  },
+  "runs_csv_sha256": "64a685112627a96281824286cbee3428126ab000f5ed92e966fdda231c2d6bb2"
+}

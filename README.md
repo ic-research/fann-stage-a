@@ -22,4 +22,4 @@ The freeze timestamp is the date and time of the commit that froze the protocol.
 
 ## Licence
 
-The text of this repository is licensed under [CC BY 4.0](LICENSE). Code added later will be licensed under Apache-2.0.
+The text of this repository is licensed under [CC BY 4.0](LICENSE). The code in [code](code/README.md) is licensed under Apache-2.0.
